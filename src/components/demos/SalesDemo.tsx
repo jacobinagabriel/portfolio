@@ -1,9 +1,12 @@
-import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../../i18n/useLanguage';
+
+const TECHNOLOGIES = ['Tableau', 'SQL', 'Python', 'Data Visualization'];
 
 const SalesDemo = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen pt-20 px-4 sm:px-6 lg:px-8">
@@ -13,48 +16,42 @@ const SalesDemo = () => {
           className="flex items-center text-ink-link hover:text-ink-bright transition-colors mb-8"
         >
           <ArrowLeft size={20} className="mr-2" />
-          Back to Portfolio
+          {t.salesDemo.back}
         </button>
 
         <div className="bg-surface rounded-lg p-6 shadow-xl">
-          <h1 className="text-3xl font-bold text-ink-bright mb-6">Sales Performance Dashboard</h1>
+          <h1 className="text-3xl font-bold text-ink-bright mb-6">{t.salesDemo.title}</h1>
           
           <div className="aspect-video w-full bg-raised rounded-lg overflow-hidden mb-8">
-            <iframe
-              src="https://datastudio.google.com/embed/reporting/1234567890/page/1"
-              className="w-full h-full border-0"
-              title="Sales Performance Dashboard"
-            />
+            {/* Placeholder until a real dashboard is published to embed here */}
+            <div className="w-full h-full flex items-center justify-center text-center p-6 text-ink-muted">
+              {t.salesDemo.placeholder}
+            </div>
           </div>
 
           <div className="space-y-6 text-ink">
             <div>
-              <h2 className="text-xl font-semibold text-ink-bright mb-2">Overview</h2>
-              <p>
-                This interactive dashboard provides real-time insights into our sales performance metrics.
-                Users can filter data by date range, product category, and region to analyze specific trends
-                and patterns in sales data.
-              </p>
+              <h2 className="text-xl font-semibold text-ink-bright mb-2">{t.salesDemo.overviewTitle}</h2>
+              <p>{t.salesDemo.overview}</p>
             </div>
 
             <div>
-              <h2 className="text-xl font-semibold text-ink-bright mb-2">Key Features</h2>
+              <h2 className="text-xl font-semibold text-ink-bright mb-2">{t.salesDemo.featuresTitle}</h2>
               <ul className="list-disc list-inside space-y-2">
-                <li>Real-time sales metrics and KPIs</li>
-                <li>Interactive filters and drill-down capabilities</li>
-                <li>Regional sales performance comparison</li>
-                <li>Product category analysis</li>
-                <li>Year-over-year growth tracking</li>
+                {t.salesDemo.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <h2 className="text-xl font-semibold text-ink-bright mb-2">Technologies Used</h2>
+              <h2 className="text-xl font-semibold text-ink-bright mb-2">{t.salesDemo.technologiesTitle}</h2>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-patroclus-bark/50 text-ink-warm rounded-full text-sm">Tableau</span>
-                <span className="px-3 py-1 bg-patroclus-bark/50 text-ink-warm rounded-full text-sm">SQL</span>
-                <span className="px-3 py-1 bg-patroclus-bark/50 text-ink-warm rounded-full text-sm">Python</span>
-                <span className="px-3 py-1 bg-patroclus-bark/50 text-ink-warm rounded-full text-sm">Data Visualization</span>
+                {TECHNOLOGIES.map((technology) => (
+                  <span key={technology} className="px-3 py-1 bg-patroclus-bark/50 text-ink-warm rounded-full text-sm">
+                    {technology}
+                  </span>
+                ))}
               </div>
             </div>
           </div>

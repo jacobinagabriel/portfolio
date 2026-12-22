@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { RESUME_URL } from '../data/site';
+import { useLanguage } from '../i18n/useLanguage';
 
 const Hero = () => {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -21,12 +22,8 @@ const Hero = () => {
       }
     }, 400);
 
-    setTimeout(() => {
-      if (ctaRef.current) {
-        ctaRef.current.classList.add('animate-fade-in');
-      }
-    }, 800);
-  }, []);
+const Hero = () => {
+  const { t } = useLanguage();
 
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-0">
@@ -41,30 +38,27 @@ const Hero = () => {
             <p className="text-ink-link font-mono opacity-0 transition-opacity duration-1000" ref={greetingRef}>Hi, my name is</p>
             <h1 className="text-4xl md:text-6xl font-bold text-ink-bright leading-tight opacity-0 transition-opacity duration-1000" ref={titleRef}>
               <span className="block">Gabriel Jacobina</span>
-              <span className="block text-ink-muted mt-2">Data Analyst</span>
+              <span className="block text-ink-muted mt-2">{t.hero.role}</span>
             </h1>
 
-            <p className="text-ink-muted text-lg max-w-xl opacity-0 transition-opacity duration-1000" ref={subtitleRef}>
-              I transform complex data into actionable insights. Specializing in data visualization, statistical analysis, and machine learning to help organizations make data-driven decisions.
+            <p className={`text-ink-muted text-lg max-w-xl ${FADE_IN} [animation-delay:400ms]`}>
+              {t.hero.summary}
             </p>
 
-            <div className="pt-4 opacity-0 transition-opacity duration-1000" ref={ctaRef}>
-              <button
+            <div className={`pt-4 flex flex-wrap items-center gap-4 ${FADE_IN} [animation-delay:800ms]`}>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group bg-transparent hover:bg-accent/10 text-ink-link border border-accent px-6 py-3 rounded-md transition-all duration-300 flex items-center space-x-2"
               >
-                <a
-                  href="/assets/cv_gabriel-jacobina.pdf"
-                  download="cv_gabriel-jacobina.pdf"
-                  className="flex items-center space-x-2"
-                >
-                  Download CV
-                </a>
-              </button>
+                {t.hero.downloadCv}
+              </a>
               <button
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' })}
                 className="group bg-transparent hover:bg-accent/10 text-ink-link border border-accent px-6 py-3 rounded-md transition-all duration-300 flex items-center space-x-2"
               >
-                View My Projects
+                {t.hero.viewSkills}
                 <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
               </button>
             </div>
