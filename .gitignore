@@ -2,7 +2,8 @@
 .DS_Store
 *.log
 node_modules
-/build
+dist
+*.tsbuildinfo
 .env
 .env.local
 .env.development.local
@@ -12,7 +13,3 @@ node_modules
 # Editor and IDE
 .vscode/
 .idea
-
-# Dependencies
-yarn-error.log
-package-lock.json
