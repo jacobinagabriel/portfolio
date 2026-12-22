@@ -23,6 +23,18 @@ const en = {
       'dbt to build the governed layer the business reports from.',
     downloadCv: 'Download CV',
     viewSkills: 'View My Skills',
+    pipeline: {
+      label:
+        'Animated data pipeline: records flow from Postgres, an API and an event stream into a lakehouse, ' +
+        'are refined through bronze, silver and gold layers, are defined as business metrics in a semantic ' +
+        'layer, and feed a dashboard and a KPI trend.',
+      sources: 'Sources',
+      lakehouse: 'Lakehouse',
+      semantic: 'Semantic layer',
+      serving: 'Serving',
+      status: 'dbt build ok',
+      rows: 'rows',
+    },
   },
   skills: {
     title: 'Technical Skills',
@@ -101,6 +113,18 @@ const pt: Dictionary = {
       'construir a camada governada que alimenta os relatórios do negócio.',
     downloadCv: 'Baixar CV',
     viewSkills: 'Ver minhas habilidades',
+    pipeline: {
+      label:
+        'Pipeline de dados animado: registros saem de um Postgres, de uma API e de um fluxo de eventos para um ' +
+        'lakehouse, são refinados nas camadas bronze, silver e gold, viram métricas de negócio numa camada ' +
+        'semântica e alimentam um dashboard e uma tendência de KPI.',
+      sources: 'Fontes',
+      lakehouse: 'Lakehouse',
+      semantic: 'Camada semântica',
+      serving: 'Consumo',
+      status: 'dbt build ok',
+      rows: 'linhas',
+    },
   },
   skills: {
     title: 'Habilidades Técnicas',
