@@ -1,32 +1,12 @@
-import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { RESUME_URL } from '../data/site';
+import { useLanguage } from '../i18n/useLanguage';
+
+// Each block starts hidden and fades up in turn: title, then intro and subtitle, then the buttons
+const FADE_IN = 'opacity-0 animate-fade-in';
 
 const Hero = () => {
-  const introRef = useRef<HTMLParagraphElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (titleRef.current) {
-      titleRef.current.classList.add('animate-fade-in');
-    }
-
-    setTimeout(() => {
-      if (introRef.current) {
-        introRef.current.classList.add('animate-fade-in');
-      }
-      if (subtitleRef.current) {
-        subtitleRef.current.classList.add('animate-fade-in');
-      }
-    }, 400);
-
-    setTimeout(() => {
-      if (ctaRef.current) {
-        ctaRef.current.classList.add('animate-fade-in');
-      }
-    }, 800);
-  }, []);
+  const { t } = useLanguage();
 
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-0">
@@ -38,36 +18,30 @@ const Hero = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 z-10 relative">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <div className="space-y-8">
-            <p className="text-ink-link font-mono opacity-0 transition-opacity duration-1000" ref={introRef}>Hi, my name is</p>
-            <h1 className="text-4xl md:text-6xl font-bold text-ink-bright leading-tight opacity-0 transition-opacity duration-1000" ref={titleRef}>
+            <p className={`text-ink-link font-mono ${FADE_IN} [animation-delay:400ms]`}>{t.hero.intro}</p>
+            <h1 className={`text-4xl md:text-6xl font-bold text-ink-bright leading-tight ${FADE_IN}`}>
               <span className="block">Gabriel Jacobina</span>
-              <span className="block text-ink-muted mt-2">Data Engineer</span>
+              <span className="block text-ink-muted mt-2">{t.hero.role}</span>
             </h1>
 
-            <p className="text-ink-muted text-lg max-w-xl opacity-0 transition-opacity duration-1000" ref={subtitleRef}>
-              AWS &amp; dbt certified data engineer at GCB Investimentos, building scalable data solutions.
-              Three years in the financial sector, an engineering degree from USP and a postgraduate degree in
-              data engineering from FIAP. I own the group's data lake and data warehouse on AWS, and brought in
-              dbt to build the governed layer the business reports from.
+            <p className={`text-ink-muted text-lg max-w-xl ${FADE_IN} [animation-delay:400ms]`}>
+              {t.hero.summary}
             </p>
 
-            <div className="pt-4 flex flex-wrap items-center gap-4 opacity-0 transition-opacity duration-1000" ref={ctaRef}>
-              <button
+            <div className={`pt-4 flex flex-wrap items-center gap-4 ${FADE_IN} [animation-delay:800ms]`}>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group bg-transparent hover:bg-accent/10 text-ink-link border border-accent px-6 py-3 rounded-md transition-all duration-300 flex items-center space-x-2"
               >
-                <a
-                  href="https://jacobinagabriel.github.io/resume/gabriel-jacobina.pdf"
-                  download="gabriel-jacobina.pdf"
-                  className="flex items-center space-x-2"
-                >
-                  Download CV
-                </a>
-              </button>
+                {t.hero.downloadCv}
+              </a>
               <button
                 onClick={() => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' })}
                 className="group bg-transparent hover:bg-accent/10 text-ink-link border border-accent px-6 py-3 rounded-md transition-all duration-300 flex items-center space-x-2"
               >
-                View My Skills
+                {t.hero.viewSkills}
                 <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
               </button>
             </div>
