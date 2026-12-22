@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { RESUME_URL } from '../data/site';
 import { useLanguage } from '../i18n/useLanguage';
+import PipelineAnimation from './PipelineAnimation';
 
 // Each block starts hidden and fades up in turn: title, then intro and subtitle, then the buttons
 const FADE_IN = 'opacity-0 animate-fade-in';
@@ -47,11 +48,9 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="relative hidden md:block">
-            <div className="w-full h-full max-w-md mx-auto">
-              <div className="aspect-square rounded-full bg-surface absolute inset-0 animate-morph"></div>
-              <div className="aspect-square rounded-full bg-accent/10 absolute inset-0 animate-morph animation-delay-2000"></div>
-              <div className="aspect-square rounded-full border-2 border-accent/20 absolute inset-0 animate-spin-slow"></div>
+          <div className={`relative hidden md:block ${FADE_IN} [animation-delay:600ms]`}>
+            <div className="w-full max-w-lg mx-auto">
+              <PipelineAnimation />
             </div>
           </div>
         </div>
